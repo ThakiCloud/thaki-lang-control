@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thaki-lang-control"
+version = "0.1.0"
+description = "Decoding-time language-mixing control with locale token masks (Transformers LogitsProcessor + experimental vLLM logits processor)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "ThakiCloud" }]
+keywords = ["llm", "logits-processor", "vllm", "transformers", "language-mixing", "qwen"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core is standard library only. torch/transformers/vllm are optional and imported lazily.
+dependencies = []
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+hf = ["torch>=2.1", "transformers>=4.44"]
+dev = ["pytest>=7", "numpy"]
+
+[project.urls]
+Repository = "https://github.com/ThakiCloud/thaki-lang-control"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+thaki_lang_control = ["data/*.npy", "data/*.sha256"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

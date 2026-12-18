@@ -1,0 +1,7 @@
+thaki-lang-control
+Copyright 2026 ThakiCloud
+
+This product includes src/thaki_lang_control/data/ja.npy, a list of token ids derived from the
+tokenizer vocabulary of Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920),
+which is licensed under the Apache License, Version 2.0, Copyright 2026 Alibaba Cloud.
+The tokenizer files themselves are not redistributed.
